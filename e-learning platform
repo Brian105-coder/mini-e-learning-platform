@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini E-Learning Platform</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #4A90E2;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 24px;
+    }
+    .container {
+      width: 90%;
+      max-width: 800px;
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0px 4px 6px rgba(0,0,0,0.1);
+    }
+    .course {
+      padding: 15px;
+      border-bottom: 1px solid #ddd;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .course:hover {
+      background: #f0f8ff;
+    }
+    .details {
+      display: none;
+      margin-top: 20px;
+    }
+    button {
+      padding: 10px 15px;
+      margin-top: 10px;
+      background: #4A90E2;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #357ABD;
+    }
+    .completed {
+      color: green;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>📚 Mini E-Learning Platform</header>
+  
+  <div class="container" id="courseList">
+    <h2>Available Courses</h2>
+    <!-- Courses will be inserted here by JavaScript -->
+  </div>
+
+  <div class="container details" id="courseDetails">
+    <h2 id="courseTitle"></h2>
+    <p id="courseDescription"></p>
+    <ul id="courseLessons"></ul>
+    <p id="courseStatus"></p>
+    <button id="completeBtn">Mark as Completed</button>
+    <button onclick="goBack()">⬅ Back</button>
+  </div>
+
+  <script>
+    // Updated course data
+    const courses = [
+      {
+        id: 1,
+        title: "Software Engineering",
+        description: "Learn the principles and practices of designing, building, and maintaining software systems.",
+        lessons: ["Introduction to Software Development", "Software Development Life Cycle (SDLC)", "Agile & Scrum Methodologies"],
+        completed: false
+      },
+      {
+        id: 2,
+        title: "Information Technology",
+        description: "Explore IT systems, networking, and digital infrastructure used in organizations today.",
+        lessons: ["Computer Hardware & Software", "Networking Basics", "Cybersecurity Fundamentals"],
+        completed: false
+      },
+      {
+        id: 3,
+        title: "Economics",
+        description: "Understand economic theories, markets, and decision-making in society.",
+        lessons: ["Introduction to Microeconomics", "Macroeconomics Principles", "Global Trade & Economics"],
+        completed: false
+      }
+    ];
+
+    const courseListDiv = document.getElementById("courseList");
+    const courseDetailsDiv = document.getElementById("courseDetails");
+
+    // Show list of courses
+    function showCourses() {
+      let html = "";
+      courses.forEach(course => {
+        html += `<div class="course" onclick="showDetails(${course.id})">
+                   <h3>${course.title}</h3>
+                   <p>${course.description}</p>
+                   <p>Status: ${course.completed ? "<span class='completed'>Completed ✅</span>" : "Not Completed ❌"}</p>
+                 </div>`;
+      });
+      courseListDiv.innerHTML += html;
+    }
+
+    // Show course details
+    function showDetails(id) {
+      const course = courses.find(c => c.id === id);
+      document.getElementById("courseTitle").textContent = course.title;
+      document.getElementById("courseDescription").textContent = course.description;
+      
+      let lessonsHTML = "";
+      course.lessons.forEach(lesson => {
+        lessonsHTML += `<li>${lesson}</li>`;
+      });
+      document.getElementById("courseLessons").innerHTML = lessonsHTML;
+
+      document.getElementById("courseStatus").innerHTML = 
+        "Status: " + (course.completed ? "<span class='completed'>Completed ✅</span>" : "Not Completed ❌");
+
+      document.getElementById("completeBtn").onclick = () => markCompleted(course.id);
+
+      courseListDiv.style.display = "none";
+      courseDetailsDiv.style.display = "block";
+    }
+
+    // Mark course as completed
+    function markCompleted(id) {
+      const course = courses.find(c => c.id === id);
+      course.completed = true;
+      alert(course.title + " marked as completed!");
+      showDetails(id);
+    }
+
+    // Go back to course list
+    function goBack() {
+      courseListDiv.style.display = "block";
+      courseDetailsDiv.style.display = "none";
+      courseListDiv.innerHTML = "<h2>Available Courses</h2>";
+      showCourses();
+    }
+
+    // Initial load
+    showCourses();
+  </script>
+</body>
+</html>
